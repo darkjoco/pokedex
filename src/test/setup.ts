@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { createElement } from 'react';
 import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
@@ -7,16 +8,13 @@ afterEach(() => {
 });
 
 vi.mock('next/image', () => ({
-  default: ({ alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    // @ts-expect-error - test mock accepts Next.js image props
-    <img alt={alt} {...props} />
-  ),
+  default: ({ alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) =>
+    createElement('img', { alt, ...props }),
 }));
 
 vi.mock('next/link', () => ({
-  default: ({ children, href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
-    // @ts-expect-error - test mock receives Next.js-specific props
-    <a href={href} {...props}>{children}</a>
-  ),
+  default: ({ children, href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; scroll?: boolean }) => {
+    delete (props as { scroll?: boolean }).scroll;
+    return createElement('a', { href, ...props }, children);
+  },
 }));

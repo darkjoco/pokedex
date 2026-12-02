@@ -34,7 +34,7 @@ describe('PokemonModal', () => {
       />,
     );
 
-    expect(screen.getByText(/Pikachu/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Pikachu/).length).toBeGreaterThan(0);
     expect(screen.getByText('Legendario')).toBeInTheDocument();
     expect(screen.getByText(/N° 0025/)).toBeInTheDocument();
     expect(screen.getByText(/6 kg/)).toBeInTheDocument();
