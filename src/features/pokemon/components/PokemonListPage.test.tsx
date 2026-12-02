@@ -30,7 +30,12 @@ describe('PokemonListPage', () => {
 
     render(
       <PokemonListPage
-        pokemonResponse={{ results: [{ name: 'pikachu', url: '/pokemon/25/' }] }}
+        pokemonResponse={{
+          count: 1,
+          next: null,
+          previous: null,
+          results: [{ name: 'pikachu', url: '/pokemon/25/' }],
+        }}
         currentPage={1}
         totalPages={1}
         regionsResponse={[]}

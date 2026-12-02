@@ -1,8 +1,15 @@
+import type { NamedAPIResource, PaginatedResponse } from '@/types/api.types';
+import type {
+  Pokemon,
+  PokemonByRegionResponse,
+  PokemonDetail,
+  PokemonSpeciesDetail,
+} from '@features/pokemon/types/pokemon.types';
 
 export const getPokemonList = async (
   limit = 20,
-  offset = 0
-) => {
+  offset = 0,
+): Promise<PaginatedResponse<Pokemon>> => {
   const response = await fetch(
     `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`,
     {
@@ -17,7 +24,7 @@ export const getPokemonList = async (
   return response.json();
 };
 
-export const pokemonDetail = async (id: string) => {
+export const pokemonDetail = async (id: string): Promise<PokemonDetail> => {
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
     next: { revalidate: 3600 },
   });
@@ -29,7 +36,7 @@ export const pokemonDetail = async (id: string) => {
   return response.json();
 };
 
-export const getPokemonRichDetail = async (id: string) => {
+export const getPokemonRichDetail = async (id: string): Promise<PokemonSpeciesDetail> => {
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`, {
     next: { revalidate: 3600 },
   });
@@ -41,7 +48,9 @@ export const getPokemonRichDetail = async (id: string) => {
   return response.json();
 };
 
-export const getRegionsList = async () => {
+export const getRegionsList = async (): Promise<
+  PaginatedResponse<NamedAPIResource>
+> => {
   const response = await fetch(`https://pokeapi.co/api/v2/pokedex/`, {
     next: { revalidate: 3600 },
   });
@@ -53,7 +62,10 @@ export const getRegionsList = async () => {
   return response.json();
 };
 
-export const getPokemonByRegion = async (name: string) => {
+
+export const getPokemonByRegion = async (
+  name: string,
+): Promise<PokemonByRegionResponse> => {
   const response = await fetch(`https://pokeapi.co/api/v2/pokedex/${name}`, {
     next: { revalidate: 3600 },
   });

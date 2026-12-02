@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { capitalizeFirstLetter } from '@/utils/utils';
 import Image from 'next/image';
+import type { NamedAPIResource } from '@/types/api.types';
 
 interface HeaderProps {
   className?: string;
-  regions: any;
-  selectedRegion: string;
+  regions: NamedAPIResource[];
+  selectedRegion?: string;
 }
 
 export const Header = ({ className,regions, selectedRegion = '' }: HeaderProps) => {
@@ -24,7 +25,7 @@ export const Header = ({ className,regions, selectedRegion = '' }: HeaderProps) 
             Todos
           </Link>
 
-          {regions?.map((region: any) => {
+          {regions.map((region) => {
             const regionId = region.url.split('pokedex/')[1].replace('/', '');
             return <Link
               className={`badge text-decoration-none text-white m-1${regionId === selectedRegion ? ' bg-primary' : ' bg-secondary'}`}

@@ -4,8 +4,9 @@ import { capitalizeFirstLetter } from '@/utils/utils';
 import { useRef } from 'react';
 import { formatPokemonId } from '@/utils/utils';
 import { SPRITES_URL } from '@/constants/constants';
+import type { PokemonModalProps } from '@features/pokemon/types/pokemon.types';
 
-export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => {
+export const PokemonModal = ( {className = '', pokemon = {}, loading}: PokemonModalProps ) => {
 
   const {
     name,
@@ -53,7 +54,7 @@ export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => 
                   <h5 className="modal-title mb-0">
                     {capitalizeFirstLetter(name ? name : '')}
                     &nbsp;|&nbsp;
-                    {genera && genera.filter((entry: any) => entry.language.name === 'es').map((entry: any, index: number) => (
+                    {genera && genera.filter((entry) => entry.language.name === 'es').map((entry, index) => (
                       <span key={index}>{entry.genus}</span>
                     ))}
                     &nbsp;
@@ -76,7 +77,7 @@ export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => 
                         <b>Nombres en el mundo:</b>
                       </p>
                       <div className="row">
-                        {names && names.map((nameEntry: any, index: number) => (
+                        {names && names.map((nameEntry, index) => (
                           <div className="col-6" key={index}>
                             <p className="px-12 mb-0">{nameEntry.language.name && capitalizeFirstLetter(nameEntry.language.name).split('-')[0] + ': '} {nameEntry.name}</p>
                           </div>
@@ -88,7 +89,7 @@ export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => 
                         <p className="mb-0"><small><b>Evolución previa:</b> {evolves_from_species && capitalizeFirstLetter(evolves_from_species.name)}</small></p>
                       )}
                       <p className="mb-0">
-                        <small><b>Tipo:</b> {types?.map((type: any) => capitalizeFirstLetter(type.type.name)).join(', ')}</small>
+                        <small><b>Tipo:</b> {types?.map((type) => capitalizeFirstLetter(type.type.name)).join(', ')}</small>
                       </p>
                       <p className="mb-0">
                         <small><b>Peso:</b> {weight && weight / 10} kg</small>
@@ -101,8 +102,8 @@ export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => 
                 </header>
                 <section className="col-12">
 
-                  <p><small><b>Ataques:</b> {moves?.map((move: any) => capitalizeFirstLetter(move.move.name)).join(', ')}</small></p>                  
-                  <p><small><b>Habilidades:</b> {abilities?.map((ability: any) => capitalizeFirstLetter(ability.ability.name)).join(', ')}</small></p>
+                  <p><small><b>Ataques:</b> {moves?.map((move) => capitalizeFirstLetter(move.move.name)).join(', ')}</small></p>
+                  <p><small><b>Habilidades:</b> {abilities?.map((ability) => capitalizeFirstLetter(ability.ability.name)).join(', ')}</small></p>
                   
                   {descriptions && 
                     <p>
@@ -111,7 +112,7 @@ export const PokemonModal = ( {className = '', pokemon = {}, loading}: any ) => 
                       </small>
                     </p>
                   }
-                  {descriptions && descriptions.map((entry: any, index: number) => (
+                  {descriptions && descriptions.map((entry, index) => (
                     <p className="mb-1" key={index}><small>{entry}</small></p>
                   ))}
                 </section>

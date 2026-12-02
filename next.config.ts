@@ -49,6 +49,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+
+  sassOptions: {
+    quietDeps: true,
+  },
+  
   poweredByHeader: false,
 
   images: {

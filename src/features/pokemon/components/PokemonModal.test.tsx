@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PokemonModal } from './PokemonModal';
 
+const apiResource = (name: string) => ({ name, url: `/api/${name}` });
+
 describe('PokemonModal', () => {
   it('shows a loading state', () => {
     render(<PokemonModal pokemon={{}} loading />);
@@ -15,19 +17,19 @@ describe('PokemonModal', () => {
           id: 25,
           name: 'pikachu',
           is_legendary: true,
-          genera: [{ genus: 'Pokémon Ratón', language: { name: 'es' } }],
-          names: [{ name: 'Pikachu', language: { name: 'ja-Hrkt' } }],
-          color: { name: 'yellow' },
-          shape: { name: 'quadruped' },
-          evolves_from_species: { name: 'pichu' },
-          types: [{ type: { name: 'electric' } }],
+          genera: [{ genus: 'Pokémon Ratón', language: apiResource('es') }],
+          names: [{ name: 'Pikachu', language: apiResource('ja-Hrkt') }],
+          color: apiResource('yellow'),
+          shape: apiResource('quadruped'),
+          evolves_from_species: apiResource('pichu'),
+          types: [{ type: apiResource('electric') }],
           weight: 60,
           height: 4,
-          moves: [{ move: { name: 'thunderbolt' } }],
-          abilities: [{ ability: { name: 'static' } }],
+          moves: [{ move: apiResource('thunderbolt') }],
+          abilities: [{ ability: apiResource('static') }],
           flavor_text_entries: [
-            { flavor_text: ' Primer texto ', language: { name: 'es' } },
-            { flavor_text: 'Primer texto', language: { name: 'es' } },
+            { flavor_text: ' Primer texto ', language: apiResource('es') },
+            { flavor_text: 'Primer texto', language: apiResource('es') },
           ],
         }}
         loading={false}

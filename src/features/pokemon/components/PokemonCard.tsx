@@ -2,17 +2,7 @@
 import Image from 'next/image';
 import { capitalizeFirstLetter, formatPokemonId } from '@/utils/utils';
 import { SPRITES_URL, gameboySpritesUrl } from '@/constants/constants';
-
-interface PokemonCardProps {
-  className?: string;
-  pokemon: Pokemon;
-  onClick: () => void;
-}
-
-interface Pokemon {
-  name: string;
-  url: string;
-}
+import { PokemonCardProps } from '@features/pokemon/types/pokemon.types';
 
 export const PokemonCard = ( {className = '', pokemon, onClick}: PokemonCardProps ) => {
 

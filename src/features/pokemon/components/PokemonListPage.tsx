@@ -1,16 +1,37 @@
 'use client'
 import { PokemonCard } from '@/features/pokemon/components/PokemonCard';
 import { getPokemonDetailAction, getPokemonRichDetailAction } from '@features/pokemon/actions/pokemon.actions';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { PokemonModal } from './PokemonModal';
 import { Header, Pagination } from '@/components/ui';
+import type {
+  PokemonListPageProps,
+  PokemonModalData,
+} from '@features/pokemon/types/pokemon.types';
 
-export const PokemonListPage = ({ pokemonResponse, currentPage, totalPages, regionsResponse, pokemonByRegionResponse, selectedRegion }: any) => {
 
-  const [ selectedPokemon, setSelectedPokemon ] = useState({});
+export const PokemonListPage = (
+  {
+    pokemonResponse,
+    currentPage,
+    totalPages,
+    regionsResponse,
+    pokemonByRegionResponse,
+    selectedRegion
+  }: PokemonListPageProps) => {
+
+  const [ selectedPokemon, setSelectedPokemon ] = useState<PokemonModalData>({});
   const [ loading, setLoading ] = useState(false);
+  const [ error, setError ] = useState(false);
 
-  const onClickCard = async (id: string) => {
+  const pokemonsToShow = pokemonByRegionResponse ?? pokemonResponse?.results ?? [];
+
+  const onClickCard = async (id: string | undefined) => {
+    if (!id) {
+      setError(true);
+      return;
+    }
+
     setLoading(true);
     setSelectedPokemon({});
 
@@ -20,6 +41,7 @@ export const PokemonListPage = ({ pokemonResponse, currentPage, totalPages, regi
       setSelectedPokemon({ ...pokemon, ...richPokemon });
     } catch (error) {
       console.error('Error fetching Pokémon detail:', error);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -29,16 +51,27 @@ export const PokemonListPage = ({ pokemonResponse, currentPage, totalPages, regi
     <>
       <Header className="mb-4" regions={regionsResponse} selectedRegion={selectedRegion} />
       <section className="container text-center">
+        {error && (
+          <div className="row">
+            <div className="col-12">
+              <div className="alert alert-danger" role="alert">
+                Error obteniendo detalle del Pokémon.
+              </div>
+            </div>
+          </div>
+        )}
         <div className="row">
-          {pokemonByRegionResponse ? (
-            pokemonByRegionResponse.map((pokemon: any, index: number) => (
-              <PokemonCard className="col-12 col-md-3" key={'porRegion'+index} pokemon={pokemon.pokemon_species} onClick={() => onClickCard(pokemon.pokemon_species.url.split('/').filter(Boolean).pop())}/>
-            ))
-          ) : (
-            pokemonResponse && pokemonResponse.results.map((pokemon: any, index: number) => (
-              <PokemonCard className="col-12 col-md-3 shdow" key={index} pokemon={pokemon} onClick={() => onClickCard(pokemon.url.split('/').filter(Boolean).pop())}/>
-            ))
-          )}
+          {pokemonsToShow.map((entry) => {
+            const pokemon = 'pokemon_species' in entry ? entry.pokemon_species : entry;
+            return (
+              <PokemonCard
+                className="col-12 col-md-3"
+                key={pokemon.url}
+                pokemon={pokemon}
+                onClick={() => onClickCard(pokemon.url.split('/').filter(Boolean).pop())}
+              />
+            );
+          })}
         </div>
       </section>
       <footer className="container-fluid text-center mt-4">
@@ -47,12 +80,12 @@ export const PokemonListPage = ({ pokemonResponse, currentPage, totalPages, regi
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
-              selectedRegion={selectedRegion}
+              selectedRegion={selectedRegion ?? ''}
             />
           </div>
         </div>
       </footer>
-      <PokemonModal pokemon={selectedPokemon} onClick={() => console.log('Modal clicked')} loading={loading} />
+      <PokemonModal pokemon={selectedPokemon} loading={loading} />
     </>
   );
 } 

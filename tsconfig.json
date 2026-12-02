@@ -25,6 +25,7 @@
       "@lib/*": ["./src/lib/*"],
       "@features/*": ["./src/features/*"],
       "@utils/*": ["./src/utils/*"],
+      "@types/*": ["./src/types/*"]
     }
   },
   "include": [

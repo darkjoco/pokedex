@@ -3,7 +3,6 @@ import {
   getPokemonList,
   getRegionsList
 } from '@lib/http';
-
 import { PokemonListPage } from './PokemonListPage';
 
 export const PokemonListContainer = async ({
@@ -40,7 +39,6 @@ export const PokemonListContainer = async ({
       pokemonResponse={pokemonResponse}
       currentPage={currentPage}
       totalPages={totalPages}
-      offset={offset}
       regionsResponse={regionsResponse.results}
       selectedRegion={region}
       pokemonByRegionResponse={
