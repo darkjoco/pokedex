@@ -13,7 +13,7 @@ export const Header = ({ className,regions, selectedRegion = '' }: HeaderProps) 
     <header className={`container-fluid${className ? ' '+className : ''}`}>
       <div className="row">
         <div className="col-12 text-center">
-          <Image width="256" height="101" src="https://to-pokedex.netlify.app/img/poke-title.png" alt="Pokedex Logo" />
+          <Image width="256" height="101" src="https://to-pokedex.netlify.app/img/poke-title.png" alt="Pokedex Logo" loading="eager" />
         </div>
         <nav>
           <Link
@@ -26,7 +26,6 @@ export const Header = ({ className,regions, selectedRegion = '' }: HeaderProps) 
 
           {regions?.map((region: any) => {
             const regionId = region.url.split('pokedex/')[1].replace('/', '');
-            console.log('regionId: ', regionId, 'selectedRegion: ', selectedRegion);
             return <Link
               className={`badge text-decoration-none text-white m-1${regionId === selectedRegion ? ' bg-primary' : ' bg-secondary'}`}
               key={region.name}

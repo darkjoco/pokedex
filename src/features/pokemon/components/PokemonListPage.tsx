@@ -25,12 +25,6 @@ export const PokemonListPage = ({ pokemonResponse, currentPage, totalPages, regi
     }
   };
 
-  useEffect(() => {
-    if (selectedPokemon) {
-      console.log('Selected Pokémon:', selectedPokemon);
-    }
-  }, [selectedPokemon]);
-
   return (
     <>
       <Header className="mb-4" regions={regionsResponse} selectedRegion={selectedRegion} />
